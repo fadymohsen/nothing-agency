@@ -93,10 +93,10 @@ export const metadata: Metadata = {
     siteName: "Nothing Advertising Agency",
     images: [
       {
-        url: "/images/nothing-logo.png",
+        url: "/images/og-nothing.png",
         width: 1200,
         height: 630,
-        alt: "Nothing Advertising Agency Logo",
+        alt: "Nothing Advertising Agency",
       },
     ],
   },
@@ -105,7 +105,7 @@ export const metadata: Metadata = {
     title: "Nothing Advertising Agency",
     description:
       "Where bold ideas meet creative execution. We craft compelling brand identities, advertising campaigns, and digital experiences.",
-    images: ["/images/nothing-logo.png"],
+    images: ["/images/og-nothing.png"],
   },
   robots: {
     index: true,

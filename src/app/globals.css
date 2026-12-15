@@ -39,6 +39,7 @@
 
 /* Spacing scale: fluid vertical rhythm shared by every page */
 :root {
+  color-scheme: dark;
   --space-hero: clamp(128px, 17vw, 250px);
   --space-section: clamp(64px, 7vw, 100px);
   --space-section-lg: clamp(80px, 9.7vw, 140px);

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Poppins, Anton } from "next/font/google";
 import Script from "next/script";
@@ -111,6 +111,15 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  other: {
+    "darkreader-lock": "true",
+    "supported-color-schemes": "dark",
+  },
+};
+
+export const viewport: Viewport = {
+  colorScheme: "dark",
+  themeColor: "#252A2E",
 };
 
 export default async function RootLayout({

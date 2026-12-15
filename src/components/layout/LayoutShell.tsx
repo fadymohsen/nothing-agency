@@ -23,6 +23,7 @@ export default function LayoutShell({
   const pathname = usePathname();
   const lang = langFromPath(pathname);
   const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isCard = pathname === "/michael-card";
 
   const d = dictOf(content, lang);
   const hideProjects = isProjectsPageHidden(content);
@@ -36,11 +37,11 @@ export default function LayoutShell({
   const currentPageTitle = currentNav?.titleAttr ?? d.homeTitle;
 
   useEffect(() => {
-    if (!isAdmin) document.documentElement.lang = lang;
-  }, [lang, isAdmin]);
+    if (!isAdmin && !isCard) document.documentElement.lang = lang;
+  }, [lang, isAdmin, isCard]);
 
-  // The admin panel has its own plain layout: no splash, header, cursor or footer
-  if (isAdmin) return <ContentProvider content={content}>{children}</ContentProvider>;
+  // The admin panel and card page have their own standalone layouts
+  if (isAdmin || isCard) return <>{children}</>;
 
   return (
     <ContentProvider content={content}>

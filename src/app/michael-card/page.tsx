@@ -192,8 +192,8 @@ const CSS = `
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/800.css');
 
 #qr-root {
-  --navy:#0B1A28; --navy-2:#102236; --navy-3:#16304A; --yellow:#F0B31C; --yellow-2:#FFD15C;
-  --ink:#F5F1E8; --muted:#9DB0C2; --line:rgba(240,179,28,.28);
+  --navy:#252A2E; --navy-2:#1F2427; --navy-3:#2E3439; --yellow:#F0B31C; --yellow-2:#d9a018;
+  --ink:#F4F1E8; --muted:#c2b9a7; --line:rgba(240,179,28,.28);
   --r:22px;
 }
 #qr-root *, #qr-root *::before, #qr-root *::after { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
@@ -217,23 +217,23 @@ const CSS = `
 #qr-root .lang { border:1px solid var(--line); border-radius:99px; padding:7px 14px; font-size:13px; font-weight:500; letter-spacing:.08em; color:var(--yellow); transition:.25s; }
 #qr-root .lang:hover { background:var(--yellow); color:var(--navy); }
 #qr-root .stage { flex:1; display:flex; flex-direction:column; justify-content:center; position:relative; z-index:2; padding-block:34px 10px; }
-#qr-root .ring { width:92px; height:92px; margin-bottom:26px; animation:qr-ringin 1.4s cubic-bezier(.2,.8,.2,1) both; }
-#qr-root .ring img { width:100%; height:100%; object-fit:contain; display:block; }
+#qr-root .qr-ring { width:92px; height:92px; margin-bottom:26px; border:0; box-shadow:none; background:none; animation:qr-ringin 1.4s cubic-bezier(.2,.8,.2,1) both; }
+#qr-root .qr-ring img { width:100%; height:100%; object-fit:contain; display:block; border:0; box-shadow:none; }
 @keyframes qr-ringin { from{opacity:0;scale:.4;rotate:-140deg} }
 #qr-root .eyebrow { font-size:clamp(17px,4.8vw,22px); font-weight:200; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); animation:qr-rise .9s .35s both; }
 #qr-root[dir=rtl] .eyebrow { letter-spacing:0; text-transform:none; font-weight:300; }
-#qr-root h1.big { font-size:clamp(64px,21vw,112px); line-height:.95; font-weight:700; letter-spacing:-.035em; margin-block:8px 0; color:var(--yellow); display:flex; align-items:baseline; flex-wrap:wrap; animation:qr-rise .9s .5s both; }
-#qr-root[dir=rtl] h1.big { letter-spacing:0; font-weight:800; line-height:1.15; }
-#qr-root .slot { display:inline-block; position:relative; overflow:hidden; vertical-align:bottom; height:1em; line-height:1em; }
-#qr-root .slot::before { content:"Something"; display:block; height:0; overflow:hidden; visibility:hidden; pointer-events:none; }
-#qr-root .slot span { display:block; transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .5s; white-space:pre; }
-#qr-root .slot .b { position:absolute; inset-inline-start:0; top:0; transform:translateY(105%); opacity:0; color:var(--yellow-2); }
+#qr-root h1.big { font-size:clamp(44px,14.5vw,96px); line-height:1.12; font-weight:700; letter-spacing:-.035em; margin-block:8px 0; color:#ffffff; display:flex; align-items:flex-start; flex-wrap:nowrap; white-space:nowrap; animation:qr-rise .9s .5s both; }
+#qr-root[dir=rtl] h1.big { font-size:clamp(54px,17vw,104px); letter-spacing:0; font-weight:800; line-height:1.18; }
+#qr-root .slot { display:inline-block; position:relative; overflow:hidden; height:1.18em; line-height:1.12; transition:width .7s cubic-bezier(.7,0,.2,1); }
+#qr-root .slot .a, #qr-root .slot .b { display:inline-block; line-height:1.12; transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .5s; white-space:pre; color:var(--yellow); }
+#qr-root .slot .a { position:relative; }
+#qr-root .slot .b { position:absolute; inset-inline-start:0; top:0; transform:translateY(105%); opacity:0; }
 #qr-root .slot.flip .a { transform:translateY(-105%); opacity:0; }
 #qr-root .slot.flip .b { transform:none; opacity:1; }
-#qr-root h1.big .dot { color:var(--ink); }
+#qr-root h1.big .suffix { color:#ffffff; display:inline-block; line-height:1.12; }
 #qr-root .lede { margin-top:22px; font-size:clamp(16px,4.4vw,19px); color:var(--ink); opacity:.86; max-width:30ch; animation:qr-rise .9s .7s both; }
 @keyframes qr-rise { from{opacity:0;translate:0 18px} }
-#qr-root .idcard { position:relative; z-index:2; border:1px solid var(--line); border-radius:var(--r); padding:18px 20px; display:flex; align-items:center; gap:16px; background:linear-gradient(135deg,rgba(22,48,74,.7),rgba(16,34,54,.5)); backdrop-filter:blur(8px); animation:qr-rise .9s .9s both; }
+#qr-root .idcard { position:relative; z-index:2; border:1px solid var(--line); border-radius:var(--r); padding:18px 20px; display:flex; align-items:center; gap:16px; background:linear-gradient(135deg,rgba(31,36,39,.82),rgba(20,23,26,.65)); backdrop-filter:blur(8px); animation:qr-rise .9s .9s both; }
 #qr-root .idcard .bar { width:3px; align-self:stretch; background:var(--yellow); border-radius:3px; }
 #qr-root .idcard b { display:block; font-weight:700; font-size:20px; letter-spacing:.01em; }
 #qr-root .idcard span { display:block; color:var(--muted); font-size:14px; }
@@ -260,11 +260,11 @@ const CSS = `
 #qr-root .act:hover .n,#qr-root .act:focus-visible .n,#qr-root .act:active .n { color:var(--navy); }
 #qr-root .act .k { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); transition:color .35s; grid-column:2; }
 #qr-root[dir=rtl] .act .k { letter-spacing:0; text-transform:none; font-size:13px; }
-#qr-root .act:hover .k,#qr-root .act:focus-visible .k,#qr-root .act:active .k { color:rgba(11,26,40,.7); }
+#qr-root .act:hover .k,#qr-root .act:focus-visible .k,#qr-root .act:active .k { color:rgba(37,42,46,.72); }
 #qr-root .act .t { font-size:clamp(25px,7vw,32px); font-weight:700; letter-spacing:-.025em; line-height:1.08; grid-column:2; }
 #qr-root[dir=rtl] .act .t { letter-spacing:0; font-weight:800; line-height:1.25; }
 #qr-root .act .d { font-size:15px; color:var(--muted); grid-column:2; transition:color .35s; }
-#qr-root .act:hover .d,#qr-root .act:focus-visible .d,#qr-root .act:active .d { color:rgba(11,26,40,.82); }
+#qr-root .act:hover .d,#qr-root .act:focus-visible .d,#qr-root .act:active .d { color:rgba(37,42,46,.85); }
 #qr-root .act .go { grid-column:3; grid-row:1/4; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; transition:.35s; flex-shrink:0; }
 #qr-root .act .go svg { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 #qr-root .act:hover .go,#qr-root .act:focus-visible .go,#qr-root .act:active .go { background:var(--navy); border-color:var(--navy); color:var(--yellow); rotate:-45deg; }
@@ -294,7 +294,7 @@ const CSS = `
 #qr-root .socials a { border:0 !important; color:var(--yellow); }
 
 /* SHEETS */
-#qr-root .veil { position:fixed; inset:0; background:rgba(5,12,20,.72); backdrop-filter:blur(6px); z-index:50; opacity:0; pointer-events:none; transition:opacity .35s; }
+#qr-root .veil { position:fixed; inset:0; background:rgba(20,23,26,.76); backdrop-filter:blur(6px); z-index:50; opacity:0; pointer-events:none; transition:opacity .35s; }
 #qr-root .veil.on { opacity:1; pointer-events:auto; }
 #qr-root .sheet { position:fixed; inset-inline:0; bottom:0; margin-inline:auto; width:100%; max-width:620px; max-height:93svh; background:var(--navy-2); border:1px solid var(--line); border-bottom:0; border-radius:30px 30px 0 0; z-index:60; transform:translateY(105%); transition:transform .5s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column; visibility:hidden; }
 #qr-root .sheet.on { transform:none; visibility:visible; }
@@ -321,7 +321,7 @@ const CSS = `
 #qr-root .case p { font-size:14px; color:var(--muted); line-height:1.5; }
 #qr-root .case.last { display:grid; place-items:center; text-align:center; background:var(--yellow); color:var(--navy); min-height:260px; padding:20px; }
 #qr-root .case.last h3 { font-size:26px; color:var(--navy); }
-#qr-root .case.last p { color:rgba(11,26,40,.8); }
+#qr-root .case.last p { color:rgba(37,42,46,.8); }
 #qr-root .dots { display:flex; gap:6px; justify-content:center; margin-block:16px 4px; }
 #qr-root .dots i { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.22); transition:.3s; display:block; }
 #qr-root .dots i.on { background:var(--yellow); width:20px; border-radius:6px; }
@@ -351,7 +351,7 @@ const CSS = `
 #qr-root .cup span { font-size:14px; color:var(--muted); }
 #qr-root .cup em { font-style:normal; font-size:13px; color:var(--yellow); white-space:nowrap; }
 #qr-root .cup[aria-checked=true] { background:var(--yellow); border-color:var(--yellow); color:var(--navy); }
-#qr-root .cup[aria-checked=true] span, #qr-root .cup[aria-checked=true] em { color:rgba(11,26,40,.75); }
+#qr-root .cup[aria-checked=true] span, #qr-root .cup[aria-checked=true] em { color:rgba(37,42,46,.75); }
 #qr-root .sum { font-size:14px; color:var(--muted); margin:2px 0 14px; min-height:21px; }
 #qr-root .sum b { color:var(--ink); font-weight:500; }
 #qr-root .toast { position:fixed; left:50%; bottom:max(24px,env(safe-area-inset-bottom)); translate:-50% 30px; background:var(--yellow); color:var(--navy); font-weight:500; padding:12px 20px; border-radius:99px; z-index:80; opacity:0; pointer-events:none; transition:.4s; max-width:90vw; text-align:center; }
@@ -396,6 +396,9 @@ export default function QRPage() {
 
   const rootRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
+  const slotARef = useRef<HTMLSpanElement>(null);
+  const slotBRef = useRef<HTMLSpanElement>(null);
+  const [slotWidth, setSlotWidth] = useState<number | undefined>(undefined);
   const actRefs = useRef<(HTMLElement | null)[]>([]);
   const casesSheetRef = useRef<HTMLElement>(null);
   const briefSheetRef = useRef<HTMLElement>(null);
@@ -434,6 +437,20 @@ export default function QRPage() {
     const init = setTimeout(loop, 3000);
     return () => { clearTimeout(init); clearTimeout(timer); };
   }, []);
+
+  // Measure moving prefix width so "thing" stays seamlessly attached without clipping
+  useEffect(() => {
+    const measure = () => {
+      const el = flipped ? slotBRef.current : slotARef.current;
+      if (el) setSlotWidth(Math.ceil(el.getBoundingClientRect().width));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(measure);
+    }
+    return () => window.removeEventListener('resize', measure);
+  }, [flipped, lang]);
 
   // Mouse glow tracking
   useEffect(() => {
@@ -625,22 +642,25 @@ export default function QRPage() {
             </div>
 
             <div className="stage">
-              <div className="ring">
+              <div className="qr-ring">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/qr/icon.png" alt="" />
               </div>
               <p className="eyebrow">{tt('eyebrow') as string}</p>
               <h1
                 className="big"
-                aria-label={isAr ? 'لا شيء.' : 'Nothing.'}
+                aria-label={isAr ? 'لا شيء' : 'Nothing'}
                 onClick={() => setFlipped(f => !f)}
                 style={{ cursor: 'pointer' }}
               >
-                <span className={`slot${flipped ? ' flip' : ''}`}>
-                  <span className="a">{isAr ? 'لا شيء' : 'Nothing'}</span>
-                  <span className="b">{isAr ? 'شيء' : 'Something'}</span>
+                <span
+                  className={`slot${flipped ? ' flip' : ''}`}
+                  style={slotWidth !== undefined ? { width: `${slotWidth}px` } : undefined}
+                >
+                  <span ref={slotARef} className="a">{isAr ? 'لا ' : 'No'}</span>
+                  <span ref={slotBRef} className="b">{isAr ? '' : 'Some'}</span>
                 </span>
-                <span className="dot">.</span>
+                <span className="suffix">{isAr ? 'شيء' : 'thing'}</span>
               </h1>
               <p className="lede">{tt('lede') as string}</p>
             </div>
@@ -832,7 +852,7 @@ export default function QRPage() {
                     {tt('cs_last_b') as string}
                   </a>
                   <br />
-                  <a href={waUrl(tt('wa_prof') as string)} target="_blank" rel="noopener" style={{ fontSize: '14px', borderBottom: '1px solid rgba(11,26,40,.4)' }}>
+                  <a href={waUrl(tt('wa_prof') as string)} target="_blank" rel="noopener" style={{ fontSize: '14px', borderBottom: '1px solid rgba(37,42,46,.4)' }}>
                     {tt('cs_ask') as string}
                   </a>
                 </div>

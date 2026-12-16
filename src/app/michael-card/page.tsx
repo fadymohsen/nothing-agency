@@ -282,7 +282,7 @@ const CSS = `
 @keyframes qr-scroll { to{transform:translateX(-50%)} }
 
 /* BAND + FOOTER */
-#qr-root .band { margin-top:44px; background-color:var(--yellow); background-image:linear-gradient(var(--yellow),var(--yellow)); color:var(--navy); overflow:hidden; position:relative; z-index:1; direction:ltr; }
+#qr-root .band { margin-top:44px; background-color:var(--yellow); background-image:linear-gradient(var(--yellow),var(--yellow)); color:var(--navy); overflow:hidden; position:relative; z-index:1; direction:ltr; color-scheme:dark; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 #qr-root .band div { display:flex; width:max-content; animation:qr-scroll 22s linear infinite; padding-block:16px; font-size:clamp(22px,6vw,30px); font-weight:700; letter-spacing:-.02em; white-space:nowrap; }
 #qr-root .band span { padding-inline:22px; }
 #qr-root .band span::after { content:"∅"; margin-inline-start:44px; font-weight:300; }
